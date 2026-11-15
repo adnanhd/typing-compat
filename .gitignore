@@ -3,3 +3,4 @@ dist/
 **/__pycache__/
 typing_compat.egg-info/
 .coverage
+.myrsyncbackup
