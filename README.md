@@ -62,7 +62,7 @@ pytest tests/ -v                  # one test file per module: tests/test_py3m5.p
 
 ## On this machine
 
-The checkout is `~/src/personal/typing-compat`; it is not installed. The system Python is 3.14, where the import fails as described above.
+The checkout is `~/src/misc/pylibs/typing-compat`; it is not installed. The system Python is 3.14, where the import fails as described above.
 
 ## License
 
