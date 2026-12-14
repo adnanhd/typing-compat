@@ -1,0 +1,131 @@
+.TH "typing\-compat" "7" "" "typing\-compat 0.2.0" "Miscellaneous Information Manual"
+.SH NAME
+typing\-compat \- one import for the names of typing across Python
+versions
+.SH SYNOPSIS
+.IP
+.EX
+from typing_compat import *
+from typing_compat import Literal, Protocol, TypedDict, ParamSpec, Self, override
+.EE
+.SH DESCRIPTION
+typing\-compat is a Python package, imported as
+\f[CR]typing_compat\f[R].
+\f[CR]from typing_compat import *\f[R] gives the names of
+\f[CR]typing\f[R], taken from \f[CR]typing_extensions\f[R] or from a
+fallback where the running Python lacks them, and a few helpers.
+It declares \f[CR]python_requires >= 3.7\f[R] and one dependency,
+\f[CR]typing_extensions\f[R].
+.PP
+On Python 3.9 and later the package does not import.
+\f[CR]py3m9.py\f[R] imports \f[CR]AbstractSet\f[R] from
+\f[CR]collections.abc\f[R], which has no such name, so
+\f[CR]import typing_compat\f[R] raises \f[CR]ImportError\f[R], and with
+it every test module does.
+.SH USAGE
+.IP
+.EX
+from typing_compat import *
+from typing_compat import Literal, Protocol, TypedDict, ParamSpec, Self, override
+
+\(atruntime_checkable
+class Drawable(Protocol):
+    def draw(self) \-> None: ...
+
+P = ParamSpec(\(dqP\(dq)
+StringOrInt = UnionOf(str, int)
+.EE
+.PP
+\f[CR]UnionOf(str, int)\f[R] builds \f[CR]str | int\f[R] on Python 3.10
+and later, and \f[CR]Union[str, int]\f[R] before.
+.SH MODULES
+One module of the package \f[CR]typing_compat\f[R] holds the names that
+a Python version added.
+.PD 0
+.TP 8n
+\f[B]\f[CB]py3m5\f[B]\f[R]
+\f[CR]List\f[R], \f[CR]Dict\f[R], \f[CR]Set\f[R], \f[CR]Tuple\f[R],
+\f[CR]Iterable\f[R], \f[CR]Mapping\f[R], \f[CR]Sequence\f[R],
+\f[CR]Generator\f[R], \f[CR]NamedTuple\f[R], \f[CR]NewType\f[R],
+\f[CR]Text\f[R], \f[CR]AnyStr\f[R], \f[CR]Pattern\f[R],
+\f[CR]Match\f[R], \f[CR]IO\f[R] and the \f[CR]Supports*\f[R] protocols.
+.TP 8n
+\f[B]\f[CB]py3m6\f[B]\f[R]
+\f[CR]ClassVar\f[R], \f[CR]Type\f[R], \f[CR]PathLike\f[R],
+\f[CR]Container\f[R], \f[CR]Sized\f[R], \f[CR]AbstractSet\f[R],
+\f[CR]MutableSet\f[R], \f[CR]ItemsView\f[R], \f[CR]KeysView\f[R],
+\f[CR]ValuesView\f[R], \f[CR]NoReturn\f[R] and \f[CR]ByteString\f[R].
+.TP 8n
+\f[B]\f[CB]py3m7\f[B]\f[R]
+\f[CR]ForwardRef\f[R], \f[CR]OrderedDict\f[R], \f[CR]Counter\f[R],
+\f[CR]ChainMap\f[R], \f[CR]Deque\f[R] and \f[CR]DefaultDict\f[R].
+.TP 8n
+\f[B]\f[CB]py3m8\f[B]\f[R]
+\f[CR]Literal\f[R], \f[CR]Protocol\f[R], \f[CR]TypedDict\f[R],
+\f[CR]Final\f[R], \f[CR]runtime_checkable\f[R], \f[CR]get_args\f[R],
+\f[CR]get_origin\f[R] and \f[CR]SupportsIndex\f[R].
+.TP 8n
+\f[B]\f[CB]py3m9\f[B]\f[R]
+The built\-in generics and the classes of \f[CR]collections.abc\f[R],
+such as \f[CR]Collection\f[R] and \f[CR]Reversible\f[R].
+.TP 8n
+\f[B]\f[CB]py3m10\f[B]\f[R]
+\f[CR]ParamSpec\f[R], \f[CR]TypeGuard\f[R], \f[CR]Concatenate\f[R],
+\f[CR]Annotated\f[R], \f[CR]TypeAlias\f[R], \f[CR]EllipsisType\f[R],
+\f[CR]UnionType\f[R] and \f[CR]UnionOf\f[R].
+.TP 8n
+\f[B]\f[CB]py3m11\f[B]\f[R]
+\f[CR]Self\f[R], \f[CR]Never\f[R], \f[CR]Required\f[R],
+\f[CR]NotRequired\f[R], \f[CR]LiteralString\f[R],
+\f[CR]TypeVarTuple\f[R] and \f[CR]Unpack\f[R].
+.TP 8n
+\f[B]\f[CB]py3m12\f[B]\f[R]
+\f[CR]Hashable\f[R], \f[CR]Buffer\f[R], \f[CR]override\f[R] and
+\f[CR]TypeIs\f[R].
+.PD
+.PP
+Each module also exports a flag \f[CR]PY3N_PLUS\f[R], from
+\f[CR]PY35_PLUS\f[R] to \f[CR]PY312_PLUS\f[R].
+\f[CR]typing_compat.py\f[R] holds the base names and the helpers
+\f[CR]is_optional\f[R], \f[CR]is_list_like\f[R],
+\f[CR]is_dict_like\f[R], \f[CR]is_generator_like\f[R],
+\f[CR]is_pathlike\f[R], \f[CR]create_generic_alias\f[R],
+\f[CR]is_generic\f[R], \f[CR]is_typing_generic\f[R],
+\f[CR]get_type_hints_compat\f[R], \f[CR]get_never_type\f[R],
+\f[CR]get_self_type\f[R] and \f[CR]NoneType\f[R].
+\f[CR]get_version_info()\f[R] returns the library and Python versions
+and the supported features, and \f[CR]print_version_info()\f[R] prints
+them.
+.SH INSTALLATION
+.IP
+.EX
+pip install .             # from a checkout of the repository
+pip install \-e \(dq.[dev]\(dq   # the same, editable and with pytest, black and flake8
+.EE
+.PP
+The metadata is in \f[CR]setup.cfg\f[R], and \f[CR]setup.py\f[R] only
+reads the version.
+\f[CR]setup.cfg\f[R] still declares the placeholder console script
+\f[CR]your_command = your_package.module:function\f[R].
+The package is licensed under the MIT license.
+.SH EXIT STATUS
+typing\-compat has no command, so it has no exit status.
+.SH DEVELOPMENT
+.IP
+.EX
+make test       # pytest on tests/: one file per module, test_py3m5.py to test_py3m12.py, test_typing_compat.py
+make docs       # write man/typing\-compat.7 and site/typing\-compat/index.html from docs/typing\-compat.rst
+make install    # man/typing\-compat.7 into PREFIX/share/man/man7, PREFIX being \(ti/.local unless given
+.EE
+.PP
+docs/typing\-compat.rst is the one source of the man page and the site
+page; pandoc renders both with docs/man.lua and docs/template.html.
+A test fails when a committed page differs from what
+\f[CR]make docs\f[R] would write.
+\f[CR]deploy.sh\f[R] installs pytest, pytest\-cov, black, flake8 and
+pyright, and runs pytest with coverage, pyright, black and flake8.
+typing\-compat is a library, so it has no binary and no completions.
+The tests of the modules fail on Python 3.9 and later for the reason
+given under DESCRIPTION, and the page test does not import the package.
+.SH SEE ALSO
+python3(1)

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>typing-compat(7)</title>
+<style>
+:root { --text: #222; --page: #fdfdfd; --dim: #666; --box: #f2f2f2; --rule: #ddd; }
+@media (prefers-color-scheme: dark) {
+  :root { --text: #ddd; --page: #181a1b; --dim: #999; --box: #232527; --rule: #3a3d40; }
+}
+html { background: var(--page); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: break-word; }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; color: var(--dim); font-size: .875rem; }
+header { padding-bottom: .5rem; border-bottom: 1px solid var(--rule); }
+footer { margin-top: 3rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+header h1 { margin: 0; font: inherit; }
+h2 { margin: 2rem 0 .5rem; font-size: 1rem; letter-spacing: .05em; }
+h3 { margin: 1.5rem 0 .25rem; font-size: 1rem; }
+p { margin: .5rem 0; }
+dt { margin-top: .75rem; }
+dd { margin: 0 0 0 2rem; }
+dd p { margin: .125rem 0; }
+code, pre { font-family: ui-monospace, monospace; font-size: .875rem; }
+pre { padding: .75rem 1rem; overflow-x: auto; background: var(--box); line-height: 1.4; }
+</style>
+</head>
+<body>
+<header><h1>typing-compat(7)</h1><span>Miscellaneous Information Manual</span><span>typing-compat(7)</span></header>
+<main>
+<h2 id="name">NAME</h2>
+<p>typing-compat - one import for the names of typing across Python
+versions</p>
+<h2 id="synopsis">SYNOPSIS</h2>
+<pre><code>from typing_compat import *
+from typing_compat import Literal, Protocol, TypedDict, ParamSpec, Self, override</code></pre>
+<h2 id="description">DESCRIPTION</h2>
+<p>typing-compat is a Python package, imported as
+<code>typing_compat</code>. <code>from typing_compat import *</code>
+gives the names of <code>typing</code>, taken from
+<code>typing_extensions</code> or from a fallback where the running
+Python lacks them, and a few helpers. It declares
+<code>python_requires &gt;= 3.7</code> and one dependency,
+<code>typing_extensions</code>.</p>
+<p>On Python 3.9 and later the package does not import.
+<code>py3m9.py</code> imports <code>AbstractSet</code> from
+<code>collections.abc</code>, which has no such name, so
+<code>import typing_compat</code> raises <code>ImportError</code>, and
+with it every test module does.</p>
+<h2 id="usage">USAGE</h2>
+<pre><code>from typing_compat import *
+from typing_compat import Literal, Protocol, TypedDict, ParamSpec, Self, override
+
+@runtime_checkable
+class Drawable(Protocol):
+    def draw(self) -&gt; None: ...
+
+P = ParamSpec(&quot;P&quot;)
+StringOrInt = UnionOf(str, int)</code></pre>
+<p><code>UnionOf(str, int)</code> builds <code>str | int</code> on
+Python 3.10 and later, and <code>Union[str, int]</code> before.</p>
+<h2 id="modules">MODULES</h2>
+<p>One module of the package <code>typing_compat</code> holds the names
+that a Python version added.</p>
+<dl>
+<dt><code>py3m5</code></dt>
+<dd>
+<p><code>List</code>, <code>Dict</code>, <code>Set</code>,
+<code>Tuple</code>, <code>Iterable</code>, <code>Mapping</code>,
+<code>Sequence</code>, <code>Generator</code>, <code>NamedTuple</code>,
+<code>NewType</code>, <code>Text</code>, <code>AnyStr</code>,
+<code>Pattern</code>, <code>Match</code>, <code>IO</code> and the
+<code>Supports*</code> protocols.</p>
+</dd>
+<dt><code>py3m6</code></dt>
+<dd>
+<p><code>ClassVar</code>, <code>Type</code>, <code>PathLike</code>,
+<code>Container</code>, <code>Sized</code>, <code>AbstractSet</code>,
+<code>MutableSet</code>, <code>ItemsView</code>, <code>KeysView</code>,
+<code>ValuesView</code>, <code>NoReturn</code> and
+<code>ByteString</code>.</p>
+</dd>
+<dt><code>py3m7</code></dt>
+<dd>
+<p><code>ForwardRef</code>, <code>OrderedDict</code>,
+<code>Counter</code>, <code>ChainMap</code>, <code>Deque</code> and
+<code>DefaultDict</code>.</p>
+</dd>
+<dt><code>py3m8</code></dt>
+<dd>
+<p><code>Literal</code>, <code>Protocol</code>, <code>TypedDict</code>,
+<code>Final</code>, <code>runtime_checkable</code>,
+<code>get_args</code>, <code>get_origin</code> and
+<code>SupportsIndex</code>.</p>
+</dd>
+<dt><code>py3m9</code></dt>
+<dd>
+<p>The built-in generics and the classes of
+<code>collections.abc</code>, such as <code>Collection</code> and
+<code>Reversible</code>.</p>
+</dd>
+<dt><code>py3m10</code></dt>
+<dd>
+<p><code>ParamSpec</code>, <code>TypeGuard</code>,
+<code>Concatenate</code>, <code>Annotated</code>,
+<code>TypeAlias</code>, <code>EllipsisType</code>,
+<code>UnionType</code> and <code>UnionOf</code>.</p>
+</dd>
+<dt><code>py3m11</code></dt>
+<dd>
+<p><code>Self</code>, <code>Never</code>, <code>Required</code>,
+<code>NotRequired</code>, <code>LiteralString</code>,
+<code>TypeVarTuple</code> and <code>Unpack</code>.</p>
+</dd>
+<dt><code>py3m12</code></dt>
+<dd>
+<p><code>Hashable</code>, <code>Buffer</code>, <code>override</code> and
+<code>TypeIs</code>.</p>
+</dd>
+</dl>
+<p>Each module also exports a flag <code>PY3N_PLUS</code>, from
+<code>PY35_PLUS</code> to <code>PY312_PLUS</code>.
+<code>typing_compat.py</code> holds the base names and the helpers
+<code>is_optional</code>, <code>is_list_like</code>,
+<code>is_dict_like</code>, <code>is_generator_like</code>,
+<code>is_pathlike</code>, <code>create_generic_alias</code>,
+<code>is_generic</code>, <code>is_typing_generic</code>,
+<code>get_type_hints_compat</code>, <code>get_never_type</code>,
+<code>get_self_type</code> and <code>NoneType</code>.
+<code>get_version_info()</code> returns the library and Python versions
+and the supported features, and <code>print_version_info()</code> prints
+them.</p>
+<h2 id="installation">INSTALLATION</h2>
+<pre><code>pip install .             # from a checkout of the repository
+pip install -e &quot;.[dev]&quot;   # the same, editable and with pytest, black and flake8</code></pre>
+<p>The metadata is in <code>setup.cfg</code>, and <code>setup.py</code>
+only reads the version. <code>setup.cfg</code> still declares the
+placeholder console script
+<code>your_command = your_package.module:function</code>. The package is
+licensed under the MIT license.</p>
+<h2 id="exit-status">EXIT STATUS</h2>
+<p>typing-compat has no command, so it has no exit status.</p>
+<h2 id="development">DEVELOPMENT</h2>
+<pre><code>make test       # pytest on tests/: one file per module, test_py3m5.py to test_py3m12.py, test_typing_compat.py
+make docs       # write man/typing-compat.7 and site/typing-compat/index.html from docs/typing-compat.rst
+make install    # man/typing-compat.7 into PREFIX/share/man/man7, PREFIX being ~/.local unless given</code></pre>
+<p>docs/typing-compat.rst is the one source of the man page and the site
+page; pandoc renders both with docs/man.lua and docs/template.html. A
+test fails when a committed page differs from what
+<code>make docs</code> would write. <code>deploy.sh</code> installs
+pytest, pytest-cov, black, flake8 and pyright, and runs pytest with
+coverage, pyright, black and flake8. typing-compat is a library, so it
+has no binary and no completions. The tests of the modules fail on
+Python 3.9 and later for the reason given under DESCRIPTION, and the
+page test does not import the package.</p>
+<h2 id="see-also">SEE ALSO</h2>
+<p>python3(1)</p>
+</main>
+<footer><span>typing-compat
+0.2.0</span><span></span><span>typing-compat(7)</span></footer>
+</body>
+</html>
